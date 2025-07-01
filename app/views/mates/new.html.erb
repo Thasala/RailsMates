@@ -1,0 +1,15 @@
+<% content_for :title, "New Mate" %>
+
+<div class="container mt-5">
+  <div class="bg-light p-5 rounded shadow-sm">
+
+    <h1 class="mb-4">Add a New Mate</h1>
+
+    <%= render "form", mate: @mate %>
+
+    <div class="mt-4">
+      <%= link_to "Back to mates", mates_path, class: "btn btn-secondary" %>
+    </div>
+
+  </div>
+</div>

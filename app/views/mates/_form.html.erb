@@ -1,0 +1,28 @@
+<%= form_with(model: mate, local: true) do |form| %>
+  <div class="mb-4">
+    <%= form.label :First_Name, "First Name", class: "form-label fw-bold" %>
+    <%= form.text_field :First_Name, class: "form-control form-control-lg", placeholder: "Enter first name" %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :Last_Name, "Last Name", class: "form-label fw-bold" %>
+    <%= form.text_field :Last_Name, class: "form-control form-control-lg", placeholder: "Enter last name" %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :Phone, "Phone", class: "form-label fw-bold" %>
+    <%= form.text_field :Phone, class: "form-control form-control-lg", placeholder: "e.g. 111 222 3333" %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :IG, "Instagram Handle", class: "form-label fw-bold" %>
+    <%= form.text_field :IG, class: "form-control form-control-lg", placeholder: "@username" %>
+  </div>
+   <div class="mb-4">
+    <% form.label :user_id, "User_id", class: "form-label fw-bold" %>
+    <%= form.number_field :user_id,id: :mate_user_id, class: "form-control form-control-lg", value: current_user.id ,type: :hidden %>
+  </div>
+  <% current_user.id %>
+
+  <%= form.submit "Add This Mate", class: "btn btn-secondary" %>
+<% end %>

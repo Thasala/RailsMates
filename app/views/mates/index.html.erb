@@ -1,0 +1,43 @@
+<% if user_signed_in? %>
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Mates" %>
+
+<h1>Mates List</h1>
+
+<table class="table table-striped table-bordered">
+  <thead class="thead-dark">
+    <tr>
+      <th>First name</th>
+      <th>Last name</th>
+      <th>Phone</th>
+      <th>IG</th>
+      <th>User ID</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="mates">
+    <% @mates.each do |mate| %>
+      <% if mate.user==current_user%>
+      <tr>
+        <td><%= mate.First_Name %></td>
+        <td><%= mate.Last_Name %></td>
+        <td><%= mate.Phone %></td>
+        <td><%= mate.IG %></td>
+        <td><%= mate.user_id %></td>
+        <td>
+          <%= link_to 'Show', mate_path(mate), class: "text-primary" %> |
+          <%= link_to 'Edit', edit_mate_path(mate), class: "text-warning" %> |
+          <%= link_to 'Delete', mate_path(mate), method: :delete, data: { confirm: 'Are you sure?' }, class: "text-danger" %>
+        </td>
+      </tr>
+      <%end%>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New mate", new_mate_path , class: "btn btn-success" %>
+<% else %>
+<h1>hello world</h1>
+This is my very frist web-page...
+<% end %>
